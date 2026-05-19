@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/avisos"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear aviso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <form #formAviso="ngForm" (ngSubmit)="guardarAviso(formAviso)">
+
+    <ion-item>
+      <ion-label position="floating">Título</ion-label>
+      <ion-input
+        name="titulo"
+        [(ngModel)]="titulo"
+        required
+        minlength="5">
+      </ion-input>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="formAviso.submitted && titulo.length < 5">
+      <p>El título es obligatorio y debe tener mínimo 5 caracteres.</p>
+    </ion-text>
+
+    <ion-item>
+      <ion-label position="floating">Descripción</ion-label>
+      <ion-textarea
+        name="descripcion"
+        [(ngModel)]="descripcion"
+        required
+        minlength="20">
+      </ion-textarea>
+    </ion-item>
+
+    <ion-text color="danger" *ngIf="formAviso.submitted && descripcion.length < 20">
+      <p>La descripción es obligatoria y debe tener mínimo 20 caracteres.</p>
+    </ion-text>
+    <ion-button expand="block" color="medium" type="button" (click)="tomarFoto()">
+      Tomar foto  
+        </ion-button> 
+
+  <app-foto-aviso [foto]="foto"></app-foto-aviso>
+
+    <ion-button expand="block" type="submit">
+      Guardar aviso
+    </ion-button>
+
+  </form>
+
+</ion-content>
